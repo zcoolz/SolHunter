@@ -1,0 +1,79 @@
+.trade-panel-content {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.trade-empty {
+  padding: 15px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.trade-symbol {
+  color: var(--accent-blue);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.quick-amounts {
+  display: flex;
+  gap: 3px;
+}
+
+.quick-amounts button {
+  padding: 3px 6px;
+  font-size: 10px;
+}
+
+.quick-amounts button.active {
+  background: var(--accent-blue);
+  color: #000;
+  border-color: var(--accent-blue);
+}
+
+.trade-buttons {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.trade-buttons button {
+  flex: 1;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.buy-btn {
+  background: var(--accent-green);
+  color: #000;
+  border: none;
+}
+
+.buy-btn:hover {
+  background: #00cc6a;
+  transform: scale(1.02);
+}
+
+.sell-btn {
+  background: var(--accent-red);
+  color: #fff;
+  border: none;
+}
+
+.sell-btn:hover {
+  background: #ff2222;
+  transform: scale(1.02);
+}

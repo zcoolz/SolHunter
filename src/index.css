@@ -1,0 +1,226 @@
+:root {
+  /* Gold Panning Theme - Dark Cave */
+  --bg-primary: #0d0906;
+  --bg-secondary: #1a130e;
+  --bg-tertiary: #251c14;
+  --bg-panel: #16110c;
+  --border: #3d2e22;
+
+  /* Text */
+  --text-primary: #f5e6d3;
+  --text-secondary: #a89078;
+  --text-muted: #5c4a3a;
+
+  /* Gold Spectrum */
+  --accent-gold: #ffd700;
+  --accent-gold-bright: #ffea00;
+  --accent-amber: #ffbf00;
+  --accent-copper: #b87333;
+  --accent-bronze: #cd7f32;
+
+  /* Status Colors */
+  --accent-green: #00ff88;
+  --accent-red: #ff4444;
+  --accent-yellow: #ffcc00;
+  --accent-orange: #ffaa00;
+  --accent-blue: #4fc3f7;
+  --accent-purple: #cc66ff;
+
+  /* Water/Stream */
+  --water-blue: #2196f3;
+  --water-light: #64b5f6;
+
+  /* Danger */
+  --danger-red: #d32f2f;
+  --danger-glow: rgba(211, 47, 47, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Panel styles */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-weight: bold;
+  color: var(--accent-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-body {
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* Buttons */
+button {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: var(--border);
+}
+
+button.primary {
+  background: var(--accent-green);
+  color: #000;
+  border-color: var(--accent-green);
+}
+
+button.primary:hover {
+  background: #00cc6a;
+}
+
+button.danger {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+}
+
+/* Inputs */
+input, select {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* Token list item */
+.token-item {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.token-item:hover {
+  background: var(--bg-secondary);
+}
+
+.token-item.selected {
+  background: var(--border);
+}
+
+.token-symbol {
+  color: var(--accent-blue);
+  font-weight: bold;
+}
+
+.token-name {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* Status indicators */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot.active {
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+.status-dot.inactive {
+  background: var(--text-muted);
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge.green {
+  background: rgba(0, 255, 136, 0.2);
+  color: var(--accent-green);
+}
+
+.badge.red {
+  background: rgba(255, 68, 68, 0.2);
+  color: var(--accent-red);
+}
+
+.badge.yellow {
+  background: rgba(255, 204, 0, 0.2);
+  color: var(--accent-yellow);
+}
+
+.badge.blue {
+  background: rgba(0, 204, 255, 0.2);
+  color: var(--accent-blue);
+}
+
+.badge.gold {
+  background: rgba(255, 215, 0, 0.2);
+  color: var(--accent-gold);
+}
+
+.badge.purple {
+  background: rgba(204, 102, 255, 0.2);
+  color: var(--accent-purple);
+}

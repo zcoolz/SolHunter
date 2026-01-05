@@ -1,0 +1,25 @@
+{
+  "name": "solhunter-desktop",
+  "version": "1.0.0",
+  "description": "SolHunter Desktop - Solana Token Scanner & Trading App",
+  "main": "main.js",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\""
+  },
+  "dependencies": {
+    "lightweight-charts": "^5.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^8.2.0",
+    "electron": "^28.0.0",
+    "electron-store": "^8.1.0",
+    "vite": "^5.0.0",
+    "wait-on": "^7.2.0"
+  }
+}

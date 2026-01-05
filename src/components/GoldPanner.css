@@ -1,0 +1,350 @@
+.gold-panner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: visible;
+}
+
+/* Serial Rugger Alert Banner */
+.rugger-banner {
+  background: linear-gradient(90deg, var(--danger-red), #8b0000);
+  padding: 6px 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.rugger-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: banner-shine 3s infinite;
+}
+
+@keyframes banner-shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.rugger-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rugger-icon {
+  font-size: 16px;
+  animation: pulse-icon 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-icon {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+.rugger-scroll {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.rugger-alert {
+  display: inline-block;
+  padding: 0 30px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: scroll-left 15s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Panner Container */
+.panner-container {
+  flex: 1;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  position: relative;
+  overflow: visible;
+  min-height: 160px;
+}
+
+/* Water Stream */
+.water-stream {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(180deg, var(--water-blue) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.water-stream.flowing {
+  opacity: 0.3;
+}
+
+.water-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--water-light), transparent);
+  animation: ripple 2s ease-in-out infinite;
+  opacity: 0;
+}
+
+.water-ripple.delay-1 { animation-delay: 0.6s; }
+.water-ripple.delay-2 { animation-delay: 1.2s; }
+
+.water-stream.flowing .water-ripple {
+  opacity: 0.5;
+}
+
+@keyframes ripple {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Particles */
+.particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  animation: fall-particle linear forwards;
+}
+
+.particle.sediment {
+  background: var(--accent-copper);
+  opacity: 0.4;
+}
+
+.particle.gold {
+  background: var(--accent-gold);
+  box-shadow: 0 0 6px var(--accent-gold);
+  opacity: 0.9;
+}
+
+@keyframes fall-particle {
+  0% {
+    top: -10px;
+    transform: rotate(0deg);
+  }
+  100% {
+    top: 100%;
+    transform: rotate(360deg);
+  }
+}
+
+/* Gold Pan */
+.gold-pan {
+  width: 70px;
+  height: 45px;
+  margin: 12px auto 6px;
+  position: relative;
+}
+
+.gold-pan.shaking {
+  animation: shake-pan 0.3s ease-in-out infinite;
+}
+
+@keyframes shake-pan {
+  0%, 100% { transform: rotate(-2deg) translateX(-2px); }
+  50% { transform: rotate(2deg) translateX(2px); }
+}
+
+.pan-rim {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, var(--accent-copper), #6d4c2a);
+  border-radius: 50%;
+  border: 2px solid var(--accent-bronze);
+}
+
+.pan-bottom {
+  width: 70%;
+  height: 35px;
+  margin: -6px auto 0;
+  background: linear-gradient(180deg, #5c4a3a, #3d2e22);
+  border-radius: 0 0 50% 50%;
+  border: 2px solid var(--accent-bronze);
+  border-top: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.pan-contents {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gold-fleck {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--accent-gold);
+  animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Check Display */
+.check-display {
+  text-align: center;
+  padding: 8px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.check-display.active .check-icon {
+  animation: bounce-icon 0.5s ease-in-out infinite;
+}
+
+@keyframes bounce-icon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.check-label {
+  color: var(--accent-gold);
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.check-idle {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 11px;
+}
+
+/* Stats Nuggets */
+.panner-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.stat-nugget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stat-nugget .nugget-icon {
+  font-size: 14px;
+}
+
+.stat-nugget .nugget-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.stat-nugget.gold .nugget-value {
+  color: var(--accent-gold);
+  text-shadow: 0 0 10px var(--accent-gold);
+}
+
+.stat-nugget .nugget-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Scrolling Checks */
+.checks-scroll {
+  flex: 0 0 auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+.checks-scroll.hidden {
+  visibility: hidden;
+  height: 0;
+  padding: 0;
+  border: none;
+}
+
+.checks-track {
+  display: flex;
+  gap: 15px;
+  animation: scroll-checks 8s linear infinite;
+}
+
+@keyframes scroll-checks {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  opacity: 0.4;
+  transition: all 0.3s;
+}
+
+.check-item.active {
+  opacity: 1;
+  color: var(--accent-gold);
+}
+
+.check-item.done {
+  opacity: 0.7;
+}
+
+.check-item .check-icon {
+  font-size: 12px;
+}
+
+.check-item .check-text {
+  font-size: 10px;
+}
+
+.check-item .check-done {
+  color: var(--accent-green);
+  font-size: 10px;
+  font-weight: bold;
+}

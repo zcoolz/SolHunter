@@ -1,0 +1,342 @@
+.token-analysis {
+  padding: 8px;
+}
+
+.token-analysis.empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.analysis-header h4 {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.analyze-btn {
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  background: var(--accent-purple);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.analyze-btn:hover {
+  opacity: 0.8;
+}
+
+.analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.analysis-error {
+  padding: 8px;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid var(--accent-red);
+  border-radius: 4px;
+  color: var(--accent-red);
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.analysis-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-purple);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Risk Overview */
+.risk-overview {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.risk-score-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.risk-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.risk-score {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.risk-level {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000;
+  margin-left: auto;
+}
+
+.risk-factors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.risk-factor {
+  padding: 2px 6px;
+  background: rgba(255, 68, 68, 0.2);
+  border-radius: 3px;
+  font-size: 9px;
+  color: var(--accent-red);
+}
+
+/* Analysis Sections */
+.analysis-section {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.analysis-section h5 {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.analysis-stat {
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+}
+
+.analysis-stat .stat-label {
+  display: block;
+  font-size: 8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.analysis-stat .stat-value {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.analysis-stat.safe {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.analysis-stat.safe .stat-value {
+  color: var(--accent-green);
+}
+
+.analysis-stat.warning {
+  background: rgba(255, 170, 0, 0.1);
+  border: 1px solid rgba(255, 170, 0, 0.3);
+}
+
+.analysis-stat.warning .stat-value {
+  color: var(--accent-orange);
+}
+
+.analysis-stat.danger {
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.analysis-stat.danger .stat-value {
+  color: var(--accent-red);
+}
+
+/* Warnings */
+.analysis-warning {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: rgba(255, 170, 0, 0.15);
+  border-left: 3px solid var(--accent-orange);
+  font-size: 10px;
+  color: var(--accent-orange);
+}
+
+.analysis-danger {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid var(--accent-red);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--accent-red);
+  text-align: center;
+  animation: pulse-danger 1s ease-in-out infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Creator History */
+.creator-history {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.history-label {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.history-token {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.history-token.rugged {
+  background: rgba(255, 68, 68, 0.2);
+  color: var(--accent-red);
+  text-decoration: line-through;
+}
+
+.history-token.graduated {
+  background: rgba(0, 255, 136, 0.2);
+  color: var(--accent-green);
+}
+
+/* Twitter Verification */
+.twitter-status {
+  padding: 6px;
+}
+
+.twitter-danger {
+  padding: 6px 10px;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid var(--accent-red);
+  border-radius: 4px;
+  color: var(--accent-red);
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.twitter-verified {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.twitter-handle {
+  font-weight: bold;
+  color: #1da1f2;
+  font-size: 12px;
+}
+
+.twitter-followers {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.twitter-followers.low {
+  color: var(--accent-orange);
+}
+
+.twitter-joined {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.twitter-warning {
+  padding: 2px 6px;
+  background: rgba(255, 170, 0, 0.2);
+  border-radius: 3px;
+  font-size: 9px;
+  color: var(--accent-orange);
+}
+
+.twitter-unknown {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Analysis Prompt */
+.analysis-prompt {
+  padding: 10px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.analysis-prompt ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.analysis-prompt li {
+  margin: 4px 0;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Contract Warnings */
+.contract-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}

@@ -1,0 +1,261 @@
+.price-chart {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-chart-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--accent-blue);
+}
+
+.chart-source {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.chart-container {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.chart-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Pump.fun bonding curve chart */
+.pump-chart {
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bonding-curve-viz {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.curve-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.curve-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.curve-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--accent-purple);
+}
+
+.curve-bar-container {
+  margin-bottom: 10px;
+}
+
+.curve-bar-track {
+  height: 18px;
+  background: var(--bg-tertiary);
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+}
+
+.curve-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+  border-radius: 12px;
+  transition: width 0.3s ease;
+}
+
+.curve-bar-fill.hot {
+  background: linear-gradient(90deg, var(--accent-orange), var(--accent-green));
+  animation: pulse-bar 1s ease-in-out infinite;
+}
+
+@keyframes pulse-bar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.peak-marker {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent-red);
+  transform: translateX(-50%);
+}
+
+.peak-marker::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--accent-red);
+}
+
+.curve-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.curve-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.curve-stat {
+  text-align: center;
+  padding: 6px 4px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+.curve-stat .stat-label {
+  display: block;
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.curve-stat .stat-value {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.curve-stat .stat-value.green {
+  color: var(--accent-green);
+}
+
+.curve-stat .stat-value.yellow {
+  color: var(--accent-yellow);
+}
+
+.curve-stat .stat-value.red {
+  color: var(--accent-red);
+}
+
+/* Recent trades visualization */
+.recent-trades {
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 8px;
+  flex: 1;
+  min-height: 60px;
+}
+
+.trades-header {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.trades-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 40px;
+}
+
+.trade-bar {
+  flex: 1;
+  min-width: 8px;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.2s ease;
+}
+
+.trade-bar.buy {
+  background: var(--accent-green);
+}
+
+.trade-bar.sell {
+  background: var(--accent-red);
+}
+
+.trades-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+.legend-buy {
+  color: var(--accent-green);
+}
+
+.legend-buy::before {
+  content: '●';
+  margin-right: 4px;
+}
+
+.legend-sell {
+  color: var(--accent-red);
+}
+
+.legend-sell::before {
+  content: '●';
+  margin-right: 4px;
+}
+
+/* Pump.fun link */
+.pump-link {
+  text-align: center;
+}
+
+.pump-link a {
+  color: var(--accent-purple);
+  text-decoration: none;
+  padding: 6px 12px;
+  background: rgba(204, 102, 255, 0.1);
+  border: 1px solid var(--accent-purple);
+  border-radius: 4px;
+  font-size: 11px;
+  display: inline-block;
+}
+
+.pump-link a:hover {
+  background: rgba(204, 102, 255, 0.2);
+}
