@@ -760,10 +760,8 @@ function App() {
 
   // Handle token graduation
   const handleGraduation = useCallback((token) => {
-    // Prevent duplicate graduation handling
-    if (graduatedRef.current.has(token.tokenAddress)) return;
-    graduatedRef.current.add(token.tokenAddress);
-
+    // Note: graduatedRef is already set by the caller to prevent race conditions
+    // We just need to do the actual graduation work here
     addLog(`[GRADUATED] $${token.symbol} graduated to Raydium!`, 'success');
     if (soundEnabled) playGraduation();
     setStats(prev => ({ ...prev, graduations: prev.graduations + 1 }));
