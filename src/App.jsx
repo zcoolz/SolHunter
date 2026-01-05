@@ -97,6 +97,7 @@ function App() {
     });
   });
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const soundEnabledRef = useRef(true); // Ref for callbacks to read current value
   const [filters, setFilters] = useState(() => loadFromStorage(STORAGE_KEYS.FILTERS, {
     // Pump.fun filters - Balanced defaults
     requireTwitter: false,
@@ -236,6 +237,11 @@ function App() {
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.PRICE_ALERTS, priceAlerts);
   }, [priceAlerts]);
+
+  // Keep soundEnabledRef in sync with state (for websocket callbacks)
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
 
   // Add log entry (defined early so other callbacks can use it)
   const addLog = useCallback((message, type = 'info') => {
@@ -850,7 +856,7 @@ function App() {
 
     socket.onopen = () => {
       addLog('Connected to pump.fun websocket', 'success');
-      if (soundEnabled) playConnected();
+      if (soundEnabledRef.current) playConnected();
       // Subscribe to new token events
       socket.send(JSON.stringify({ method: 'subscribeNewToken' }));
       // Re-subscribe to any saved tokens from localStorage
@@ -930,7 +936,7 @@ function App() {
           });
           setStats(prev => ({ ...prev, pumpTokens: prev.pumpTokens + 1 }));
           addLog(`[PUMP] New: $${token.symbol} | ${token.realSolInBondingCurve.toFixed(2)} SOL deposited`, 'pump');
-          if (soundEnabled) playNewToken();
+          if (soundEnabledRef.current) playNewToken();
 
           // Start tracking this token
           trackedTokensRef.current.set(token.tokenAddress, token);
@@ -1061,7 +1067,7 @@ function App() {
               // Check for rug (only alert once)
               if (isRugged && !rugAlertedRef.current.has(mint) && !t.isRugged) {
                 addLog(`[RUG] $${t.symbol} dumped! Peak: ${peak.toFixed(2)} → Now: ${realSol.toFixed(2)} SOL (-${(dropPercent * 100).toFixed(0)}%)`, 'error');
-                if (soundEnabled) playRug();
+                if (soundEnabledRef.current) playRug();
                 rugAlertedRef.current.add(mint);
               }
 
@@ -1074,14 +1080,14 @@ function App() {
                   // Alert if holding drops 30% from peak since buy
                   if (dropFromBuyPeak >= 30 && !h.alertedDrop30) {
                     addLog(`[ALERT] Your $${t.symbol} down ${dropFromBuyPeak.toFixed(0)}% from peak! Consider selling`, 'error');
-                    if (soundEnabled) playRug();
+                    if (soundEnabledRef.current) playRug();
                     return { ...h, realSolInBondingCurve: realSol, peakSinceBuy: newPeak, isRugged, alertedDrop30: true };
                   }
 
                   // Alert if marked as rugged
                   if (isRugged && !h.alertedRug) {
                     addLog(`[DANGER] Your holding $${t.symbol} is RUGGING! SELL NOW!`, 'error');
-                    if (soundEnabled) playRug();
+                    if (soundEnabledRef.current) playRug();
                     return { ...h, realSolInBondingCurve: realSol, peakSinceBuy: newPeak, isRugged, alertedRug: true };
                   }
 
@@ -1093,7 +1099,7 @@ function App() {
               // Check for near graduation based on real SOL deposited (only alert once)
               if (realSol >= NEAR_GRADUATION_REAL_SOL && !nearGradAlertedRef.current.has(mint) && !isRugged) {
                 addLog(`[ALERT] $${t.symbol} approaching graduation! ${realSol.toFixed(2)}/${GRADUATION_REAL_SOL} SOL`, 'spike');
-                if (soundEnabled) playNearGraduation();
+                if (soundEnabledRef.current) playNearGraduation();
                 nearGradAlertedRef.current.add(mint);
               }
 
@@ -1135,17 +1141,17 @@ function App() {
 
     socket.onclose = () => {
       addLog('pump.fun disconnected', 'warning');
-      if (soundEnabled) playDisconnected();
+      if (soundEnabledRef.current) playDisconnected();
       subscribedTokensRef.current.clear();
     };
 
     socket.onerror = (error) => {
       addLog('pump.fun websocket error', 'error');
-      if (soundEnabled) playError();
+      if (soundEnabledRef.current) playError();
     };
 
     setWs(socket);
-  }, [addLog, handleGraduation, soundEnabled, resubscribeToSavedTokens, fetchTokenMetadata]);
+  }, [addLog, handleGraduation, resubscribeToSavedTokens, fetchTokenMetadata]);
 
   // Start/stop scanner
   const toggleScanner = () => {
