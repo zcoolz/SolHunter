@@ -46,13 +46,15 @@ Real-time Solana token scanner focused on pump.fun graduation tracking and early
 
 ```bash
 # Install dependencies
-npm install
 
-# Run in browser (development)
+cd desktop
+npm install
 npm start
 
-# Run as Electron app
-npm run electron-dev
+# Run in browser (development)
+
+http://localhost:5173 
+
 ```
 
 ## Project Structure
